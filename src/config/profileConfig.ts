@@ -9,16 +9,16 @@ import { withUserConfig } from "../utils/config-overlay.ts";
  * 构建期会自动生成响应式 WebP/AVIF；以 "/" 开头则是从 public/ 取原图、不做优化。
  */
 export const profileConfig: ProfileConfig = withUserConfig("profile", {
-	avatar: "assets/images/demo-avatar.webp",
+	avatar: "assets/images/myavatar.jpg",
 	name: "叁月",
-	bio: "把日常写成可以翻阅的样子。",
+	bio: "虽然什么都没干，但还是辛苦自己了。",
 	links: [
 		{
 			// 想加一个入口就复制这一段：name 显示名，icon 去 https://icones.js.org/ 搜图标代码，
 			// url 填你的主页。用到的图标集必须已安装（fa7-brands / material-symbols 已内置）。
 			name: "GitHub",
 			icon: "fa7-brands:github",
-			url: "https://github.com",
+			url: "https://github.com/sanyue0608",
 		},
 	],
 });

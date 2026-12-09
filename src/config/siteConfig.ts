@@ -10,13 +10,13 @@ import { withUserConfig } from "../utils/config-overlay.ts";
  * 类型见 src/types/config.ts。
  */
 export const siteConfig: SiteConfig = withUserConfig("site", {
-	// ↓↓↓ 上线后把这里改成你的正式域名（末尾保留斜杠）。
+	// 这里为正式域名（末尾保留斜杠）。
 	// 它决定 RSS、Sitemap、分享卡片里的绝对地址；域名变了必须改这里并重新构建。
 	site: "https://sanyue0608.site/",
 	// 部署在域名根目录时保持 "/"；只有部署在子路径（如 GitHub Pages 的 /仓库名/）才改成 "/仓库名"。
 	base: "/",
 	title: "叁月的博客",
-	subtitle: "把日常写成可以翻阅的样子",
+	subtitle: "记录日常",
 	// 电脑端顶栏标题与导航内容区域："left" 左对齐，"center" 居中。
 	topAppBar: {
 		contentAlign: "center",
@@ -34,7 +34,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 	// IANA time zone for precise post and moment timestamps. It is independent of lang.
 	timeZone: "Asia/Shanghai",
 	themeColor: {
-		hue: 315, // Default hue 0-360. 站点设计默认粉紫（偏二次元）；262 紫 / 345 粉 也可选
+		hue: 170, // Default hue 0-360. 站点设计默认淡绿
 		fixed: false, // Hide the theme color picker for visitors
 		// Dynamic Material 3 palette style (TonalSpot/Vibrant/Content/Expressive/Rainbow/FruitSalad/Monochrome/Neutral/Fidelity)
 		style: "tonalSpot",
@@ -76,7 +76,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 			title: "叁月的博客",
 			subtitle: [
 				"把日常写成可以翻阅的样子",
-				"慢一点也没关系",
+				"叁月今天吃什么",
 				"今天的风，适合写点什么",
 				"留一块地方，放我自己",
 			],
@@ -95,7 +95,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 		},
 		carousel: {
 			// 是否开启多张图片自动轮播；多张图片时生效，单张图片时自动降级为静态展示。
-			enable: true,
+			enable: false,
 			// 轮播切换间隔时间（毫秒），运行时最小值限制为 3000ms。
 			interval: 6000,
 			// 交叉淡入淡出（Crossfade）过渡时长（毫秒，默认 1200ms）。
@@ -123,7 +123,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 	},
 	favicon: [
 		// 浏览器标签页图标，路径相对于 public 目录。
-		{ src: "/logo/icon.webp" },
+		{ src: "/logo/logo.ico" },
 	],
 });
 
