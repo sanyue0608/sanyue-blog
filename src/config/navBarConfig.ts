@@ -104,6 +104,13 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		icon: "material-symbols:photo-library-outline-rounded",
 		pageKey: "albums",
 	},
+	// 自定义入口示例：站内页面 + 自定义名称 + 自定义图标
+	Gal: {
+		name: "GAL",
+		url: "/gal/",
+		icon: "material-symbols:imagesmode-outline-rounded",
+		pageKey: "gal",
+	},
 	Categories: {
 		name: i18n(I18nKey.categories),
 		url: "/categories/",
@@ -141,11 +148,12 @@ const defaultNavBarConfig: NavBarConfig = {
 	links: [
 		LinkPresets.Home,
 		LinkPresets.Archive,
-		LinkPresets.Friends,
 		LinkPresets.Moments,
 		LinkPresets.Anime,
-		LinkPresets.Compass,
 		LinkPresets.Albums,
+		LinkPresets.Gal,
+		// 友链放在"更多"左边，紧挨着下拉菜单
+		LinkPresets.Friends,
 		{
 			name: i18n(I18nKey.more),
 			icon: "material-symbols:apps-rounded",

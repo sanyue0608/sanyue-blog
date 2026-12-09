@@ -1,0 +1,38 @@
+---
+/**
+ * GAL 页：图片收藏（当前是占位骨架）。
+ *
+ * 以后放真图的做法：
+ *   1. 图片放到 public/images/gal/ 下；
+ *   2. 把下面的 slots 换成 [{ src: "/images/gal/xxx.webp", alt: "说明" }, ...]；
+ *   3. 把占位格子换成 <img src={item.src} alt={item.alt} loading="lazy" />。
+ * 想让 Astro 自动转 WebP/AVIF 并生成多尺寸，就把图片放到 src/assets/ 下并用
+ * `astro:assets` 的 <Image> 组件，见《使用手册》§4.3。
+ */
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+
+const pageTitle = "GAL";
+const pageDescription = "截图、壁纸、随手拍 —— 收集一些看着舒服的东西。";
+
+const slots = Array.from({ length: 6 }, (_, i) => i + 1);
+---
+
+<MainGridLayout title={pageTitle} description={pageDescription} page="gal">
+    <section class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {
+            slots.map((n) => (
+                <div
+                    class="flex aspect-[4/3] items-center justify-center rounded-[var(--shape-corner-m)] border border-dashed text-sm"
+                    style="border-color: var(--outline-variant); background: var(--surface-container-lowest); color: var(--on-surface-variant);"
+                >
+                    第 {n} 格 · 待放入图片
+                </div>
+            ))
+        }
+    </section>
+
+    <p class="mt-6 text-sm" style="color: var(--on-surface-variant);">
+        这一页现在只是骨架。把图片放进 <code>public/images/gal/</code>，再把上面的占位格子换成
+        <code>&lt;img&gt;</code> 即可；具体写法见仓库根目录的《使用手册》。
+    </p>
+</MainGridLayout>
