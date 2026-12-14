@@ -86,3 +86,8 @@ _reference/
 
 # 部署包
 dist.zip
+
+# 私人凭证与素材备份不入库（统一放 D:\BlogAssets）
+/域名证书-*.jpg
+/*.psd
+/*.ai
