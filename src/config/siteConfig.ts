@@ -45,7 +45,8 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 	// 默认页面背景模式："banner" 使用壁纸横幅，"none" 使用主题纯色。
 	// 访客在“显示设置”中的选择会保存在浏览器中，并覆盖这里的默认值。
 	wallpaperMode: {
-		defaultMode: "banner",
+		// 默认关闭横幅：页面直接以内容开头，不再占 70vh 的顶部大图。
+		defaultMode: "none",
 	},
 	// 页面背景纹理系统配置（5 大精美预设 + 零开销 HCT 动态取色）
 	texture: {
@@ -60,8 +61,12 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 		// desktop 用于 >= 1024px；mobile 仅用于 < 1024px 的首页，手机非首页不显示壁纸。
 		// 数组顺序就是轮播顺序；只需要静态 Banner 时，每组保留一张图片即可。
 		src: {
-			desktop: ["assets/images/banner/desktop/1.webp"],
-			mobile: ["assets/images/banner/mobile/1.webp"],
+			// 不配置任何图片 = 不渲染横幅、不下载大图、不预留高度。
+			// 想恢复就把下面两行改回原来的路径：
+			//   desktop: ["assets/images/banner/desktop/1.webp"],
+			//   mobile: ["assets/images/banner/mobile/1.webp"],
+			desktop: [],
+			mobile: [],
 		},
 		// 图片裁切焦点："top"、"center" 或 "bottom"。
 		position: "center",
@@ -72,7 +77,8 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 		},
 		homeText: {
 			// 仅在首页 Banner 中显示，标题与副标题会上下居中排列。
-			enable: true,
+			// 横幅已关闭，这里一并关掉：不再输出大标题和打字机副标题。
+			enable: false,
 			title: "叁月的博客",
 			subtitle: [
 				"把日常写成可以翻阅的样子",
