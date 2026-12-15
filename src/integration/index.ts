@@ -367,6 +367,11 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 					base: siteConfig?.base ?? "/",
 					trailingSlash: TRAILING_SLASH,
 					image: { endpoint: { route: IMAGE_ENDPOINT_ROUTE } },
+					// Hide Astro's built-in developer toolbar (the floating
+					// menu/inspect/audit/settings widget) in `astro dev`.
+					// It only ever renders in dev mode; production output is
+					// unaffected either way.
+					devToolbar: { enabled: false },
 					fonts: fonts as never,
 					integrations,
 					markdown: { processor: processor as never },
