@@ -12,7 +12,8 @@ import { withUserConfig } from "../utils/config-overlay.ts";
  * 注：技能的具体内容数据（技能名称、熟练度等级、图标、描述等）请在 `src/data/skills.ts` 中维护。
  */
 export const skillsConfig: SkillsConfig = withUserConfig("skills", {
-	enable: true,
+	// 已关闭技能页：/skills/ 重定向到 /404/，导航入口自动裁掉。改回 true 即可恢复。
+	enable: false,
 	title: "$t:skills",
 	description: "$t:skillsBanner",
 	categories: [

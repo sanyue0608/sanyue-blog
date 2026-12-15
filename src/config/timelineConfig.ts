@@ -13,7 +13,8 @@ import { withUserConfig } from "../utils/config-overlay.ts";
  * 注：时间线的具体节点数据（标题、日期、经历描述、要点列表、关联链接等）请在 `src/data/timeline.ts` 中维护。
  */
 export const timelineConfig: TimelineConfig = withUserConfig("timeline", {
-	enable: true,
+	// 已关闭时间线页：/timeline/ 重定向到 /404/，导航入口自动裁掉。改回 true 即可恢复。
+	enable: false,
 	title: "$t:timeline",
 	description: "$t:timelineBanner",
 	categories: [
