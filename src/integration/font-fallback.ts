@@ -8,7 +8,10 @@ export function getFontFallbackOptions(
 	role: FontRole,
 	hasMonoCjk: boolean,
 ): { fallbacks?: string[]; optimizedFallbacks?: boolean } {
-	return role === "body" || role === "cjk" || (role === "mono" && hasMonoCjk)
+	return role === "body" ||
+		role === "cjk" ||
+		role === "cjk-fallback" ||
+		(role === "mono" && hasMonoCjk)
 		? { fallbacks: [], optimizedFallbacks: false }
 		: {};
 }

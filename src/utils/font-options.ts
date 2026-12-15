@@ -12,6 +12,7 @@ import {
 const ROLE_VARIABLES: Record<FontRole, ResolvedFontRole["cssVariable"]> = {
 	body: "--font-body",
 	cjk: "--font-cjk",
+	"cjk-fallback": "--font-cjk-fallback",
 	mono: "--font-mono",
 	"mono-cjk": "--font-mono-cjk",
 };
@@ -20,6 +21,7 @@ const ROLE_VARIABLES: Record<FontRole, ResolvedFontRole["cssVariable"]> = {
 const SYSTEM_FALLBACKS: Record<FontRole, string> = {
 	body: "ui-sans-serif, system-ui, sans-serif",
 	cjk: "system-ui, sans-serif",
+	"cjk-fallback": "system-ui, sans-serif",
 	mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
 	"mono-cjk": "system-ui, sans-serif",
 };

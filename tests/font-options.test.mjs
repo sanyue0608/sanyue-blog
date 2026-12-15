@@ -350,7 +350,13 @@ describe("Font Configuration & Resolver Tests", () => {
 	});
 
 	it("keeps one canonical role list and derives Astro fallback options from it", () => {
-		assert.deepEqual([...FONT_ROLES], ["body", "cjk", "mono", "mono-cjk"]);
+		assert.deepEqual([...FONT_ROLES], [
+			"body",
+			"cjk",
+			"cjk-fallback",
+			"mono",
+			"mono-cjk",
+		]);
 
 		const system = resolveFontOptions({
 			mode: "system",
@@ -371,6 +377,7 @@ describe("Font Configuration & Resolver Tests", () => {
 		const composite = { fallbacks: [], optimizedFallbacks: false };
 		assert.deepEqual(getFontFallbackOptions("body", false), composite);
 		assert.deepEqual(getFontFallbackOptions("cjk", false), composite);
+		assert.deepEqual(getFontFallbackOptions("cjk-fallback", false), composite);
 		assert.deepEqual(getFontFallbackOptions("mono", false), {});
 		assert.deepEqual(getFontFallbackOptions("mono", true), composite);
 		assert.deepEqual(getFontFallbackOptions("mono-cjk", true), {});

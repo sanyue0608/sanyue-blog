@@ -7,10 +7,12 @@ import { resolveFontOptions as resolve } from "../utils/font-options.ts";
  *  Shirone 全站字体配置指南
  * ─────────────────────────────────────────────────────────────────────────────
  *
- * 博客的字体分为 3 种角色（Role），每个角色各司其职：
+ * 博客的字体分为以下角色（Role），每个角色各司其职：
  *  1. `body`：西文与默认基础正文字体（英文字母、数字、基础标点）
  *  2. `cjk` ：中日韩字体（汉字、日文平假名/片假名、韩文）
- *  3. `mono`：等宽代码字体（文章代码块、行内代码、终端输出）
+ *  3. `cjk-fallback`（可选）：中文兜底字体，`cjk` 字体缺字时由浏览器自动改用它
+ *  4. `mono`：等宽代码字体（文章代码块、行内代码、终端输出）
+ *  5. `mono-cjk`（可选）：代码中的 CJK 补充字体
  *
  * ─────────────────────────────────────────────────────────────────────────────
  * 【常见修改场景】
@@ -46,11 +48,11 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 	mode: "custom",
 
 	/**
-	 * 字体清单列表（按需配置 body、cjk、mono、mono-cjk 角色）
+	 * 字体清单列表（按需配置 body、cjk、cjk-fallback、mono、mono-cjk 角色）
 	 */
 	fontFamilies: [
 		// ---------------------------------------------------------------------
-		// 1. 正文字体（现代几何圆润西文字体 Outfit，与 M3E 大圆角及悠哉圆体绝配）
+		// 1. 正文字体（现代几何圆润西文字体 Outfit，与 M3E 大圆角及方圆体绝配）
 		// ---------------------------------------------------------------------
 		{
 			id: "outfit-body",
@@ -93,7 +95,7 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 			source: "local",
 			variants: [
 				{
-					file: "src/assets/fonts/AlimamaFangYuanTiVF-Thin.ttf",
+					file: "src/assets/fonts/AlimamaFangYuanTiVF.ttf",
 					// 可变字体：wght 轴 200–700，写区间而不是单个字重，粗体才有效果
 					weight: "200 700",
 					style: "normal",
@@ -105,7 +107,28 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 		},
 
 		// ---------------------------------------------------------------------
-		// 3. 代码等宽字体（渲染代码块与终端文本，对应 CSS 变量 --font-mono）
+		// 2b. 中文兜底字体（阿里妈妈方圆体缺字时自动改用，例如日文假名、繁难字、符号）
+		//     只在主 CJK 字体没有对应字形时才会被浏览器使用。
+		// ---------------------------------------------------------------------
+		{
+			id: "kuriyama-cjk-fallback",
+			family: "KURIYAMAKOUCHIFONT_N",
+			role: "cjk-fallback",
+			source: "local",
+			variants: [
+				{
+					file: "src/assets/fonts/KURIYAMAKOUCHIFONT_N.ttf",
+					weight: 400,
+					style: "normal",
+				},
+			],
+			fallback: ["system-ui", "sans-serif"],
+			display: "swap",
+			preload: false,
+		},
+
+		// ---------------------------------------------------------------------
+		// 4. 代码等宽字体（渲染代码块与终端文本，对应 CSS 变量 --font-mono）
 		// ---------------------------------------------------------------------
 		{
 			id: "jetbrains-mono",
