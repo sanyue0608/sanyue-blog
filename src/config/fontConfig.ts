@@ -84,17 +84,18 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 		},
 
 		// ---------------------------------------------------------------------
-		// 2. 中文 / 日文 CJK 字体（悠哉圆体 Yozai Medium，全量简繁中日韩 100% 覆盖）
+		// 2. 中文 / 日文 CJK 字体（阿里妈妈方圆体，可变字体 200–700 字重）
 		// ---------------------------------------------------------------------
 		{
-			id: "yozai-cjk",
-			family: "Yozai Medium",
+			id: "almm-cjk",
+			family: "Alimama FangYuanTi VF",
 			role: "cjk",
 			source: "local",
 			variants: [
 				{
-					file: "src/assets/fonts/Yozai-Medium.ttf",
-					weight: 500,
+					file: "src/assets/fonts/AlimamaFangYuanTiVF-Thin.ttf",
+					// 可变字体：wght 轴 200–700，写区间而不是单个字重，粗体才有效果
+					weight: "200 700",
 					style: "normal",
 				},
 			],
